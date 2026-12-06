@@ -1,0 +1,17 @@
+@use 'footer';
+@use 'forms';
+@use 'grid';
+@use 'header';
+@use 'navbar';
+@use 'sidebar';
+@use '../abstracts/mixins' as mix;
+
+HTML {
+    max-width: 375px;
+    @include mix.breakpoint(tablet) {
+        max-width: 768px;
+    }
+    @include mix.breakpoint(desktop) {
+        max-width: 1440px;
+    }
+}

@@ -1,0 +1,41 @@
+@use '../abstracts/variables' as vars;
+@use '../base/typography' as tipo;
+
+.button {
+    display: inline-flex;
+    align-items: stretch;
+    text-decoration: none;
+    text-transform: uppercase;
+    span, img {
+        padding: 24px;
+    }
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        width: 204px;
+        letter-spacing: 4px;
+        background-color: vars.$almost-black-color;
+        color: vars.$white-color;
+        font-family: tipo.$font-headingM;
+        font-size: 20px;
+        font-weight: bold;
+        white-space: nowrap;
+        padding: 24px 32px;
+    }
+    img {
+        display: block;
+        background-color: vars.$gold-color;
+        height: 100%;
+        width: auto;
+    }
+}
+.button:hover {
+    span {
+        background-color: vars.$gold-color;
+    }
+    img {
+        background-color: vars.$almost-black-color;
+    }
+}

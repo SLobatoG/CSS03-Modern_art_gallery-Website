@@ -1,0 +1,206 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+@use '../base/typography' as tipo;
+
+.main {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+.main--home {
+    img {
+        display: block;
+        width: 100%;
+    }
+    img:not(:first-of-type) {
+        padding-bottom: 16px;
+    }
+    img:nth-of-type(1) {
+        padding-top: 120px;
+        height: 456px;
+        object-fit: cover;
+    }
+    img:nth-of-type(2) {
+        height: 496px;
+        object-fit: cover;
+    }
+    img:nth-of-type(3) {
+        height: 216px;
+        object-fit: cover;
+    }
+    div:first-of-type {
+        background-color: vars.$white-color;
+        padding: 48px 0;
+    }
+    div:last-of-type {
+        background-color: vars.$almost-black-color;
+        padding: 48px 24px;
+    }
+    h2 {
+        font-family: tipo.$font-headingM;
+        font-size: 50px;
+        line-height: tipo.$linespacing-headingM;
+        font-weight: tipo.$weight-heading;
+        text-transform: uppercase;
+        padding-bottom: 36px;
+    }
+    .break1 {
+        display: block;
+    }
+    p {
+        font-family: tipo.$font-bodyTM;
+        font-size: tipo.$size-bodyTM;
+        line-height: tipo.$linespacing-bodyTM;
+    }
+    div:first-of-type h2,
+    div:first-of-type p {
+        color: vars.$almost-black-color;
+    }
+    div:last-of-type h2,
+    div:last-of-type p {
+        color: vars.$white-color;
+    }
+    @include mix.breakpoint(tablet) {
+        margin-top: 700px;
+        padding: 0;
+        .hero {
+            padding: 120px 39px;
+            display: grid;
+            grid-template-columns: 280px 107px 280px;
+            grid-template-rows: 400px 313px 396px;
+            gap: 11px;
+            grid-template-areas:
+            "text1  img1    img1"
+            "img2   img2    img3"
+            "img2   img2    text2";
+            .text1 { grid-area: text1; }
+            .text2 { grid-area: text2; }
+            .img1  { grid-area: img1; }
+            .img2  { grid-area: img2; }
+            .img3  { grid-area: img3; }
+            img {
+                padding: 0;
+                height: 100%;
+                object-fit: cover;
+            }
+            div:first-of-type {
+                padding: 36px 0;
+                width: 230px;
+            }
+            div:last-of-type {
+                padding: 85px 29px;
+                width: auto;
+            }
+        }
+    }
+    @include mix.breakpoint(desktop) {
+        margin-top: 800px;
+        padding: 0;
+        .hero {
+            padding: 180px 165px;
+            display: grid;
+            grid-template-columns: 445px 160px 445px;
+            grid-template-rows: 400px 313px 377px;
+            gap: 30px;
+            grid-template-areas:
+            "text1  img1    img1"
+            "img2   img2    img3"
+            "img2   img2    text2";
+            .text1 { grid-area: text1; }
+            .text2 { grid-area: text2; }
+            .img1  { grid-area: img1; }
+            .img2  { grid-area: img2; }
+            .img3  { grid-area: img3; }
+            img {
+                padding: 0;
+                height: 100%;
+                object-fit: cover;
+            }
+            div:first-of-type {
+                padding: 60px 0;
+                width: 350px;
+            }
+            div:last-of-type {
+                padding: 85px 29px;
+                width: auto;
+            }
+            div h2 {
+                font-size: tipo.$size-headingM;
+            }
+            .break1 {
+                display: inline;
+            }
+            .break2 {
+                display: block;
+            }
+            div p {
+                font-family: tipo.$font-bodyD;
+                font-size: tipo.$size-bodyD;
+                line-height: tipo.$linespacing-bodyD;
+            }
+        }
+    }
+}
+.main--location {
+    background-color: vars.$almost-black-color;
+    color: vars.$white-color;
+    height: 493px;
+    h1 {
+        padding: 46px 0;
+        font-family: tipo.$font-headingM;
+        font-size: 50px;
+        line-height: tipo.$linespacing-headingM;
+        font-weight: tipo.$weight-heading;
+        text-transform: uppercase;
+    }
+    address, p {
+        font-family: tipo.$font-bodyTM;
+        font-size: tipo.$size-bodyTM;
+        line-height: tipo.$linespacing-bodyTM;
+        font-style: normal;
+    }
+    address > p {
+        padding-bottom: 36px;
+    }
+    address p:first-of-type {
+        font-family: tipo.$font-headingS;
+        font-size: 32px;
+        line-height: tipo.$linespacing-headingS;
+        font-weight: tipo.$weight-heading;
+        text-transform: uppercase;
+        color: vars.$gold-color;
+    }
+    @include mix.breakpoint(tablet) {
+        display: flex;
+        padding: 0 39px;
+        > div, h1 {
+            padding: 88px 0;
+        }
+        div {
+            margin-left: 105px;
+        }
+    }
+    @include mix.breakpoint(desktop) {
+        & {
+            height: 548px;
+        }
+        h1 {
+            padding: 104px 0;
+            padding-left: 126px;
+            width: 386px;
+            font-family: tipo.$font-headingT;
+            font-size: tipo.$size-headingT;
+            line-height: tipo.$linespacing-headingT;
+        }
+        div {
+            margin-left: 320px;
+
+        }
+        address, p {
+            width: 524px;
+            font-size: 22px;
+        }
+        address > p:first-of-type {
+            font-size: 36px;
+        }
+    }
+}

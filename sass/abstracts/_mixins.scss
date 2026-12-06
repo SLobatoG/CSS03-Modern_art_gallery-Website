@@ -1,0 +1,20 @@
+@use 'variables' as vars;
+
+@mixin breakpoint($bp) {
+  @if $bp == tablet {
+    @media (min-width: vars.$bp-tablet) {
+      @content;
+    }
+  } 
+  @else if $bp == desktop {
+    @media (min-width: vars.$bp-desktop) {
+      @content;
+    }
+  } 
+}
+
+@mixin reset-list() {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

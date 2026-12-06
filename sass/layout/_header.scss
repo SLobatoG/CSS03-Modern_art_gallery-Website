@@ -1,0 +1,174 @@
+@use '../abstracts/variables' as vars;
+@use '../abstracts/mixins' as mix;
+@use '../base/typography' as tipo;
+
+.header {
+    div > img {
+        display: block;
+        width: 100%;
+        object-fit: cover;
+    }
+    h1 {
+        padding: 32px 0;
+        color: vars.$almost-black-color;
+        font-family: tipo.$font-headingM;
+        font-size: tipo.$size-headingM;
+        line-height: tipo.$linespacing-headingM;
+        text-transform: uppercase;
+        font-weight: tipo.$weight-heading;
+    }
+    p {
+        padding-bottom: 32px;
+        color: vars.$dark-grey-color;
+        font-family: tipo.$font-bodyTM;
+        font-size: tipo.$size-bodyTM;
+        line-height: tipo.$linespacing-bodyTM;
+    }
+}
+.header--home {
+    > div:last-child {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    div > img {
+        height: 240px;
+    }
+    position: relative;
+    @include mix.breakpoint(tablet) {
+        > div:first-child {
+            width: 437px;
+            height: 700px;
+            overflow: hidden;
+            /* transform: translate(0%, 0%); */
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+        > div:first-child img {
+            width: 437px;
+            height: 700px;
+        }
+        > div:last-child {
+            margin: 0;
+            padding: 0;
+            width: 339px;
+            position: absolute;
+            left: 389px;
+            top: 135px;
+            z-index: 1;
+        }
+        > div:last-child h1 {
+            margin: 0;
+            padding: 0;
+            font-size: tipo.$size-headingT;
+            line-height: tipo.$linespacing-headingT;
+        }
+        > div:last-child p {
+            margin: 0;
+            padding: 48px 0;
+        }
+    }
+    @include mix.breakpoint(desktop) {
+        > div:first-child {
+            width: 990px;
+            height: 800px;
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+        }
+        > div:first-child div {
+            width: 450px;
+            height: 800px;
+            background-color: vars.$almost-black-color;
+        }
+        > div:first-child img {
+            width: 540px;
+            height: 800px;
+        }
+        > div:last-child h1 {
+            margin: 0;
+            padding: 0;
+            width: 339px;
+            position: absolute;
+            left: calc(-389px + 165px);
+            top: calc(-135px + 189px);
+            z-index: 1;
+            width: 514px;
+            color: vars.$white-color;
+            font-size: tipo.$size-headingD;
+            line-height: tipo.$linespacing-headingD;
+        }
+        > div:last-child div {
+            margin: 0;
+            padding: 0;
+            width: 339px;
+            position: absolute;
+            left: calc(-389px + 925px);
+            top: calc(-145px + 190px);
+            z-index: 1;
+        }
+        > div:last-child p {
+            margin: 0;
+            padding: 0;
+            padding-bottom: 72px;
+            width: 350px;
+            font-size: tipo.$size-bodyD;
+            line-height: tipo.$linespacing-bodyD;
+        }
+    }
+}
+.header--location {
+    position: relative;
+    height: 550px;
+    .button{
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    > img:first-of-type {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: auto;
+        transform: translate(-34%, 0);
+        z-index:-1;
+    }
+    > img:last-of-type {
+        position: absolute;
+        top: 41.7%;
+        left: 47.7%;
+    }
+    @include mix.breakpoint(tablet) {
+        height: 600px;
+        .button{
+            top: 0;
+            left: 39px;
+        }
+        > img:first-of-type {
+            transform: translate(-22.4%, 0);
+            z-index:-1;
+        }
+        > img:last-of-type {
+            position: absolute;
+            top: 43%;
+            left: 47.7%;
+        }
+    }
+    @include mix.breakpoint(desktop) {
+        height: 600px;
+        .button{
+            top: 0;
+            left: 146px;
+        }
+        > img:first-of-type {
+            transform: translate(0, 0);
+            z-index:-1;
+        }
+        > img:last-of-type {
+            position: absolute;
+            top: 42.8%;
+            left: 47.7%;
+        }
+    }
+}

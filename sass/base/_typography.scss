@@ -1,0 +1,33 @@
+@use '../abstracts/variables' as vars;
+
+/* html {
+    font-family: monospace, serif;
+} */
+
+/* Big Shoulders
+   M = Mobile
+   D = Desktop
+   T = Tablet */
+$font-headingS: vars.$big-shoulders-font;
+$size-headingS: 36px;
+$linespacing-headingS: calc(36/36);
+$font-headingM: vars.$big-shoulders-font;
+$size-headingM: 60px;
+$linespacing-headingM: calc(55/60);
+$font-headingT: vars.$big-shoulders-font;
+$size-headingT: 70px;
+$linespacing-headingT: calc(70/70);
+$font-headingD: vars.$big-shoulders-font;
+$size-headingD: 96px;
+$linespacing-headingD: calc(88/96);
+$weight-heading: 900;
+
+/* Outfit
+   TM = Tablet + Mobile
+   D = Desktop */
+$font-bodyTM: vars.$outfit-font;
+$size-bodyTM: 18px;
+$linespacing-bodyTM: calc(28/18);
+$font-bodyD: vars.$outfit-font;
+$size-bodyD: 22px;
+$linespacing-bodyD: calc(32/22);
